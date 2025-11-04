@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Com Amor 💕</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffd6e0, #fff0f5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', cursive;
+      text-align: center;
+      color: #444;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #ff4f81;
+      margin-bottom: 10px;
+      animation: fadeIn 2s ease forwards;
+      opacity: 0;
+    }
+
+    .typewriter {
+      font-size: 1.3rem;
+      margin: 20px auto;
+      white-space: nowrap;
+      border-right: 3px solid #ff4f81;
+      overflow: hidden;
+      display: inline-block;
+      animation: blink 0.7s step-end infinite alternate;
+      max-width: 90vw;
+    }
+
+    @keyframes typing {
+      from {
+        width: 0;
+      }
+      to {
+        width: 24ch;
+      }
+    }
+
+    @keyframes blink {
+      50% {
+        border-color: transparent;
+      }
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    .hearts {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .hearts img {
+      width: 40px;
+      height: 40px;
+      animation: heartbeat 1.2s infinite;
+    }
+
+    .hearts img:nth-child(2) {
+      animation-delay: 0.3s;
+    }
+
+    .hearts img:nth-child(3) {
+      animation-delay: 0.6s;
+    }
+
+    @keyframes heartbeat {
+      0%,
+      100% {
+        transform: scale(1);
+      }
+      25%,
+      75% {
+        transform: scale(1.3);
+      }
+      50% {
+        transform: scale(1);
+      }
+    }
+
+    /* Corações flutuantes */
+    .floating-heart {
+      position: fixed;
+      bottom: 0;
+      width: 20px;
+      height: 20px;
+      background: url('https://cdn-icons-png.flaticon.com/512/833/833472.png') no-repeat center/contain;
+      animation: float 6s linear infinite;
+      opacity: 0.8;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Botão */
+    button {
+      margin-top: 40px;
+      padding: 10px 25px;
+      background-color: #ff4f81;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #ff80a6;
+      transform: scale(1.1);
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      color: #888;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>💖 Eu te amo mais do que palavras podem dizer 💖</h1>
+
+  <div class="typewriter"></div>
+
+  <div class="hearts">
+    <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png" alt="Coração" />
+    <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png" alt="Coração" />
+    <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png" alt="Coração" />
+  </div>
+
+  <button onclick="showSurprise()">💌 Clique para uma surpresa 💌</button>
+
+  <footer>Feito com ❤️ e carinho</footer>
+
+  <script>
+    const frases = [
+      "Você é o meu motivo de sorrir todos os dias 💕",
+      "Quando penso em amor, penso em você 💞",
+      "Te esperar vale cada segundo, cada batida do meu coração ❤️",
+    ];
+
+    const typewriter = document.querySelector('.typewriter');
+    let fraseIndex = 0;
+    let letraIndex = 0;
+    let apagando = false;
+
+    function digitar() {
+      const fraseAtual = frases[fraseIndex];
+
+      if (!apagando) {
+        typewriter.textContent = fraseAtual.substring(0, letraIndex + 1);
+        letraIndex++;
+
+        if (letraIndex === fraseAtual.length) {
+          apagando = true;
+          setTimeout(digitar, 2000); // pausa antes de apagar
+          return;
+        }
+      } else {
+        typewriter.textContent = fraseAtual.substring(0, letraIndex - 1);
+        letraIndex--;
+
+        if (letraIndex === 0) {
+          apagando = false;
+          fraseIndex = (fraseIndex + 1) % frases.length;
+        }
+      }
+      setTimeout(digitar, apagando ? 50 : 80);
+    }
+
+    digitar();
+
+    // Criar corações flutuando
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('floating-heart');
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 5 + Math.random() * 3 + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+    setInterval(createHeart, 500);
+
+    // Surpresa ao clicar
+    function showSurprise() {
+      alert("💞 Você é o melhor presente que o destino me deu 💞");
+    }
+  </script>
+</body>
+</html>
